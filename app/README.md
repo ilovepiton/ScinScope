@@ -16,7 +16,8 @@ immediately opens a persistent device profile, not a fabricated server session.
   rank when connected), and locally saved photo count. No fabricated users,
   health scores or completions.
 - Device profiles have a stable local ID, editable name/avatar/bio and their
-  own explicitly device-scoped leaderboard row using actual check-in points.
+  own leaderboard row using actual check-in points. The preview league is
+  populated with twelve clearly labeled fictional opponents, never live users.
   There is no mandatory login prompt in Profile, Friends or Leaderboard.
   Optional cloud-account connection remains under Settings. Server sessions,
   verified email, remote friends and API access are never simulated.
@@ -82,8 +83,11 @@ Routes under `/api/journey`:
   ranking and signed-in journal sync need the updated server. Existing payments
   remain demonstrational; no real checkout is added.
 - Photos are device-local, not cross-device cloud uploads. Device profiles
-  never publish a profile or participate in public rankings. The local ranking
-  contains only the real profile on this browser and is labeled On this device.
+  never publish a profile or participate in public rankings. `leaderboard-preview.js`
+  combines the actual owner with twelve deterministic demo fixtures for Week,
+  Month and All Time. Demo player dialogs explicitly identify fictional players;
+  they do not call server profile or friend endpoints. Signed-in public rankings
+  still use server data only, without adding demo opponents.
 
 ## Checks
 
@@ -99,10 +103,11 @@ directory so existing absolute `/ScinScope/` legacy links continue working.
 The November 11 pass uses the first supplied image for mobile, and ONLY the
 computer portion of the second supplied image for desktop. The screenshots
 are not rendered as a fake app: the text, inputs, buttons and navigation are
-real HTML controls. The November 30 pass replaces the simple vector task art
-and podium with individually generated, detailed 2D illustrations. The layout,
-subjects, palette and mobile crown levels are retained. Interface tools,
-progress rings, crowns and locks remain crisp SVG.
+real HTML controls. The latest November 30 correction replaces the rejected
+glossy generated illustrations with editable flat SVG in `flat-art.js`.
+Characters, all ten task icons, avatars, podium and welcome bottle use solid
+colors without gradients, raster textures, glossy lighting or drop shadows.
+The layout, subjects, palette and mobile crown levels are retained.
 
 `interface.css` is now the active UI refinement stylesheet. Desktop has a
 190px sidebar, four course columns, a white metrics capsule and four right
@@ -112,28 +117,25 @@ course columns. The follow-up adds a fifth bottom item for direct Leaderboard
 access, without replacing Progress. The header crown also opens Leaderboard;
 the desktop sidebar has the same five routes.
 
-`reference-art.js` exposes the existing local SVG icon family and selects the
-new `art-20261130/*.webp` assets. Each task image is 512 by 512 pixels; the podium
-is 960 by 640. These are separate illustrations, not tiny screenshot crops.
-Skin Type art is also the default fictional profile avatar; real chosen avatars
-are preserved. The podium is decorative art, not real ranking results. Photo
-option tiles retain the high-resolution `analysis-photos.png`.
+`reference-art.js` exposes the existing local SVG icon family and flat SVG art.
+Twelve original avatar palettes, hair silhouettes and expressions share the
+same visual language. Real chosen profile photos are preserved. The podium is
+decorative, not actual ranking data. Photo option tiles also use flat task SVGs;
+the user's own journal photos are not restyled or replaced.
 No reference photos of actual people or complete screenshots are published.
 
 `scripts/extract-reference-assets.mjs` records deterministic crop coordinates
 and outputs `reference/manifest.json`. Rebuilding requires Sharp and the two
 original reference PNGs, passed as arguments; `SHARP_PATH` can select an existing
 Sharp installation. This records the prior crop iteration, retained but inactive.
-`scripts/build-character-art.mjs` reproducibly resizes and encodes the new
-generated originals using Sharp. No retouching or background removal is done
-by the script. The manifest and full generation prompts are stored alongside
-the assets. Earlier iterations remain available but inactive.
+The rejected `art-20261130/` raster assets, generation prompts and helper are
+retained for history but are no longer imported by the app.
 
 `Roboto.ttf` is self-hosted with `ROBOTO-OFL.txt`. The app does not fetch fonts
 or UI images from external servers at runtime.
 
-`welcome.css` and `welcome-pump-v4.png` replace the old gray bottle intro.
-The generated white/cobalt dispenser uses aligned head/body masks. A real tap
+`welcome.css` and `flat-bottle.svg` provide the flat white/cobalt bottle intro.
+The vector dispenser uses aligned head/body masks. A real tap
 depresses the head, releases an opaque cream/foam ribbon and triggers a white
 wipe. The primary button and bottle both enter; Skip also interrupts an active
 animation and cancels its timers. Mute persists; there is no autoplay audio.
@@ -171,6 +173,7 @@ is a manual browser smoke test using synthetic canvas video only, never the
 hardware camera. Serve the repository with a normal static server to use it.
 
 The November 30 focused suite is `node --test tests/device-profile.test.mjs
-tests/reference-art.test.mjs tests/camera.test.mjs tests/course-state.test.mjs
-tests/welcome.test.mjs`. It covers identity stability, non-destructive migration,
-real local points, asset resolution and the existing camera/intro contracts.
+tests/leaderboard-preview.test.mjs tests/reference-art.test.mjs tests/camera.test.mjs
+tests/course-state.test.mjs tests/welcome.test.mjs`. It covers identity stability,
+non-destructive migration, real owner points, deterministic demo separation,
+flat vector assets and the existing camera/intro contracts.

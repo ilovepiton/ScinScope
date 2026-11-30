@@ -1,6 +1,21 @@
 # Reference Refinement Assets
 
-## November 30: Detailed Illustrated Characters
+## Current: Flat SVG Characters And Tasks
+
+The active artwork is code-native SVG in `flat-art.js` and `flat-bottle.svg`.
+It was drawn around solid colors, readable silhouettes, oversized expressive
+eyes and compact poses after inspecting official Duolingo character and shape
+language references. These are original characters, not copied Duolingo assets:
+
+- https://blog.duolingo.com/building-character/
+- https://blog.duolingo.com/shape-language-duolingos-art-style/
+
+There are no generated bitmap images, gradients, photographic textures or
+glossy shading in the active illustration set. Twelve avatar variants belong
+to explicitly fictional preview opponents. Real uploaded profile/journal photos
+remain unchanged. Earlier generated artwork below is retained but inactive.
+
+## Earlier November 30 Generated Characters (Rejected, Inactive)
 
 `art-20261130/` contains eleven original illustrations generated separately
 with the built-in image-generation tool: Skin Type, Main Concern, Breakouts,

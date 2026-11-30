@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1280" viewBox="0 0 1280 1280">
+ <path d="M602 211h56v188h-56Z" fill="#9ecff1"/>
+ <path d="M483 167q2-49 61-49h123q52 0 103 22l91 36q18 6 12 25l-8 22-97-27H543q-59 0-60-29Z" fill="#2575e9"/>
+ <path d="M492 165h172l184 48 17 10-97-27H543q-41 0-51-31Z" fill="#1762cf"/>
+ <rect x="563" y="306" width="135" height="81" rx="11" fill="#679ed4"/>
+ <path d="M534 367h194v62q0 20 22 33 64 31 64 100v510q0 75-75 75H523q-75 0-75-75V562q0-70 64-100 22-13 22-33Z" fill="#d5eafb"/>
+ <path d="M545 388h173v57q0 24 23 36 51 27 51 84v502q0 57-57 57H527q-57 0-57-57V565q0-57 51-84 24-12 24-36Z" fill="#eff8ff"/>
+ <path d="M470 608h322v260H470Z" fill="#2575e9"/>
+ <text x="631" y="733" fill="white" font-family="Arial,sans-serif" font-size="48" font-weight="700" text-anchor="middle">SkinScope</text>
+ <path d="M631 932c-17 28-43 57-43 81a43 43 0 0 0 86 0c0-24-26-53-43-81Z" fill="#2575e9"/>
+ <path d="M580 789h102" fill="none" stroke="#a9d8ff" stroke-width="9" stroke-linecap="round"/>
+</svg>
