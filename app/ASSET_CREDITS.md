@@ -1,8 +1,25 @@
 # Reference Refinement Assets
 
-## November 11: Sharp Vector Follow-Up
+## November 30: Detailed Illustrated Characters
 
-The active interface now uses code-native SVG artwork in `vector-art.js`,
+`art-20261130/` contains eleven original illustrations generated separately
+with the built-in image-generation tool: Skin Type, Main Concern, Breakouts,
+Skin Feel, Pores, Skin Tone, Sun Exposure, Products, Sensitivities, Goal, and a
+decorative three-person podium. These are fictional designs, not real users
+or medical analysis. No Duolingo artwork or characters were copied.
+
+Prompts request polished non-realistic 2D game illustration, expressive organic
+shapes, cel shading, isolated transparent backgrounds and no text/UI/rings.
+The podium received a follow-up transparent-cutout edit. The full prompt set
+is recorded in `art-20261130/PROMPTS.md`; the manifest records source filenames,
+dimensions and encoded sizes. The existing vector progress rings and crowns
+remain separate UI elements. Final WebP files are 512px square, with a 960px
+wide podium, generated via `scripts/build-character-art.mjs`. Originals remain
+in the local Codex generated-images directory, not only temporary storage.
+
+## November 11: Earlier Vector Follow-Up
+
+That iteration used code-native SVG artwork in `vector-art.js`,
 redrawn around the user's reference subjects, silhouettes and colors. Navigation
 and controls extend the existing local SVG icon family. These contain no
 embedded screenshot pixels, third-party emoji, or generated image atlas.

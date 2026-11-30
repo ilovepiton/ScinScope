@@ -4,7 +4,7 @@ This is the new default application at `/ScinScope/index.html`, implemented in
 plain HTML, CSS and ES modules. The previous Home is preserved at
 `pages/legacy-home.html`; existing account, scan and plan handlers are retained.
 No authentication checks have been disabled on the server. Entering the journey
-without signing in uses a separate guest journal, not a fabricated session.
+immediately opens a persistent device profile, not a fabricated server session.
 
 ## Interface
 
@@ -12,8 +12,14 @@ without signing in uses a separate guest journal, not a fabricated session.
 - Fixed five-item mobile navigation with an explicit Leaderboard tab, safe-area
   spacing, five-route desktop sidebar and
   contextual right column. All navigation entries have real destinations.
-- Three header metrics only: real check-in streak, opt-in rank or an empty dash,
-  and locally saved photo count. No fabricated users, scores or completions.
+- Three header metrics only: real check-in streak, device rank (or opt-in cloud
+  rank when connected), and locally saved photo count. No fabricated users,
+  health scores or completions.
+- Device profiles have a stable local ID, editable name/avatar/bio and their
+  own explicitly device-scoped leaderboard row using actual check-in points.
+  There is no mandatory login prompt in Profile, Friends or Leaderboard.
+  Optional cloud-account connection remains under Settings. Server sessions,
+  verified email, remote friends and API access are never simulated.
 - Ten illustrated, three-question self-reported check-ins. Choices, completion
   dates and progress are saved. Answers can be reviewed and check-ins retaken.
 - Camera/file selection, drag-and-drop, type selection, preview, replace,
@@ -27,7 +33,10 @@ without signing in uses a separate guest journal, not a fabricated session.
 
 ## Storage And Privacy
 
-`store.js` keeps guest and authenticated journals under different owner keys.
+`store.js` keeps device and authenticated journals under different owner keys.
+`device-profile.js` preserves the historical `guest` owner/storage key, adds a
+stable `profile.localId`, and renames the default Guest to Skin Explorer without
+resetting existing names, avatars, tests, activity, photos or intro state.
 Photo blobs are resized locally and stored in IndexedDB, indexed by owner.
 Photos are not sent to the social API and are never included in shared profiles.
 Browser storage is not an encrypted vault; someone with access to the same
@@ -69,11 +78,12 @@ Routes under `/api/journey`:
 - Existing registration requires a reachable own backend and configured SMTP
   for actual emails. This redesign does not claim to fix missing public hosting
   or SMTP. GitHub Pages cannot execute the Node/SQLite server.
-- The new guest experience works without the backend. Friends/groups, public
+- The device profile works without the backend. Friends/groups, public
   ranking and signed-in journal sync need the updated server. Existing payments
   remain demonstrational; no real checkout is added.
-- Photos are device-local, not cross-device cloud uploads. Guests never publish
-  a profile or participate in rankings.
+- Photos are device-local, not cross-device cloud uploads. Device profiles
+  never publish a profile or participate in public rankings. The local ranking
+  contains only the real profile on this browser and is labeled On this device.
 
 ## Checks
 
@@ -89,9 +99,10 @@ directory so existing absolute `/ScinScope/` legacy links continue working.
 The November 11 pass uses the first supplied image for mobile, and ONLY the
 computer portion of the second supplied image for desktop. The screenshots
 are not rendered as a fake app: the text, inputs, buttons and navigation are
-real HTML controls. The follow-up replaces low-resolution screenshot crops
-with scalable SVG illustrations in `vector-art.js` and existing SVG tool icons.
-The reference layout, subjects, palette and mobile crown levels are retained.
+real HTML controls. The November 30 pass replaces the simple vector task art
+and podium with individually generated, detailed 2D illustrations. The layout,
+subjects, palette and mobile crown levels are retained. Interface tools,
+progress rings, crowns and locks remain crisp SVG.
 
 `interface.css` is now the active UI refinement stylesheet. Desktop has a
 190px sidebar, four course columns, a white metrics capsule and four right
@@ -101,18 +112,22 @@ course columns. The follow-up adds a fifth bottom item for direct Leaderboard
 access, without replacing Progress. The header crown also opens Leaderboard;
 the desktop sidebar has the same five routes.
 
-`reference-art.js` exposes the existing local SVG icon family and new scalable
-reference-style art. Rings, crowns, locks, camera/gallery art, header metrics
-and decorative desktop podium no longer enlarge tiny PNGs. Photo option tiles
-use the existing high-resolution `analysis-photos.png` instead of screen crops.
-The podium is decorative art, not invented accounts or real ranking results.
+`reference-art.js` exposes the existing local SVG icon family and selects the
+new `art-20261130/*.webp` assets. Each task image is 512 by 512 pixels; the podium
+is 960 by 640. These are separate illustrations, not tiny screenshot crops.
+Skin Type art is also the default fictional profile avatar; real chosen avatars
+are preserved. The podium is decorative art, not real ranking results. Photo
+option tiles retain the high-resolution `analysis-photos.png`.
 No reference photos of actual people or complete screenshots are published.
 
 `scripts/extract-reference-assets.mjs` records deterministic crop coordinates
 and outputs `reference/manifest.json`. Rebuilding requires Sharp and the two
 original reference PNGs, passed as arguments; `SHARP_PATH` can select an existing
 Sharp installation. This records the prior crop iteration, retained but inactive.
-No image generation was used for the vector follow-up.
+`scripts/build-character-art.mjs` reproducibly resizes and encodes the new
+generated originals using Sharp. No retouching or background removal is done
+by the script. The manifest and full generation prompts are stored alongside
+the assets. Earlier iterations remain available but inactive.
 
 `Roboto.ttf` is self-hosted with `ROBOTO-OFL.txt`. The app does not fetch fonts
 or UI images from external servers at runtime.
@@ -130,7 +145,7 @@ tests are never relocked. Daily Goal counts real test activity on the user's
 local day. Empty health metrics stay empty, not copied from the mockup. See
 `tests/course-state.test.mjs` and `tests/reference-art.test.mjs` for focused tests.
 
-The original login remains reachable; guest access never creates a session.
+The original login remains reachable; device profiles never create a server session.
 `soap-pump.mp3` remains the CC0 recorded dispenser. Source details and generation
 provenance are in `ASSET_CREDITS.md`.
 
@@ -154,3 +169,8 @@ Run `node --test tests/camera.test.mjs tests/reference-art.test.mjs` for camera
 lifecycle/capture errors and scalable artwork checks. `tests/camera-browser.html`
 is a manual browser smoke test using synthetic canvas video only, never the
 hardware camera. Serve the repository with a normal static server to use it.
+
+The November 30 focused suite is `node --test tests/device-profile.test.mjs
+tests/reference-art.test.mjs tests/camera.test.mjs tests/course-state.test.mjs
+tests/welcome.test.mjs`. It covers identity stability, non-destructive migration,
+real local points, asset resolution and the existing camera/intro contracts.

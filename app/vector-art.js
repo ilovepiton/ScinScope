@@ -44,13 +44,13 @@ export function art(type,cls=''){
  return type==='podium'?podium(cls):svg(drawing(type),cls);
 }
 
-export function courseFigure(type,{unlocked=false}={}){
+export function courseFigure(type,{unlocked=false,artwork=''}={}){
  const locked=['sensitive','goal'].includes(type)&&!unlocked,blue=type==='feel',gold='#ffc400';
  const color=locked?'#cdd9e3':blue?'#35c4f5':gold,track=locked?'#e2e9ee':blue?'#d9edf7':'#ffead0';
  const level=type==='sun'?2:1,mobileLevel=['feel','tone'].includes(type)?2:level;
  const crown=`<g transform="translate(89 88)"><path d="m1 9 8 6 8-11 8 11 8-6-4 27H5Z" fill="${gold}" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/><text x="17" y="28" text-anchor="middle" fill="white" font-family="Roboto,Arial,sans-serif" font-size="18" font-weight="700" class="course-level-desktop">${level}</text><text x="17" y="28" text-anchor="middle" fill="white" font-family="Roboto,Arial,sans-serif" font-size="18" font-weight="700" class="course-level-mobile">${mobileLevel}</text></g>`;
  const lock=`<g transform="translate(92 91)" stroke="white" stroke-width="3" stroke-linejoin="round" paint-order="stroke"><rect x="0" y="9" width="26" height="26" rx="5" fill="#7b91ac"/><path d="M6 10V6a7 7 0 0 1 14 0v4" fill="none" stroke="#7b91ac" stroke-width="5"/><circle cx="13" cy="21" r="3" fill="white" stroke="none"/><path d="M13 23v5" stroke="white" stroke-width="3"/></g>`;
- return svg(`<circle cx="58" cy="58" r="51" fill="white" stroke="${track}" stroke-width="6"/><circle cx="58" cy="58" r="51" fill="none" stroke="${color}" stroke-width="6" stroke-dasharray="${locked?'0 321':'248 73'}" stroke-linecap="round" transform="rotate(-93 58 58)"/><svg x="9" y="9" width="98" height="98" viewBox="0 0 120 120">${drawing(type)}</svg>${locked?lock:crown}`,'reference-course','0 0 128 128');
+ return svg(`<circle cx="58" cy="58" r="51" fill="white" stroke="${track}" stroke-width="6"/><circle cx="58" cy="58" r="51" fill="none" stroke="${color}" stroke-width="6" stroke-dasharray="${locked?'0 321':'248 73'}" stroke-linecap="round" transform="rotate(-93 58 58)"/><svg x="9" y="9" width="98" height="98" viewBox="0 0 120 120">${artwork||drawing(type)}</svg>${locked?lock:crown}`,'reference-course','0 0 128 128');
 }
 
 function podium(cls){

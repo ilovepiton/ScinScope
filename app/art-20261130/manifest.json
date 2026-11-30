@@ -1,0 +1,94 @@
+{
+  "generated": "2026-11-30",
+  "method": "Built-in image generation; individual transparent illustrations; resized and encoded to WebP without retouching.",
+  "assets": [
+    {
+      "name": "skin",
+      "source": "exec-5347bb3b-ae29-4058-a424-fae094a9faaa.png",
+      "file": "skin.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 62162
+    },
+    {
+      "name": "concern",
+      "source": "exec-55235584-4b94-4bd4-a6fc-d493404d57f7.png",
+      "file": "concern.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 41490
+    },
+    {
+      "name": "breakouts",
+      "source": "exec-2d978f3e-5d83-4ea9-9159-c35e619c47ed.png",
+      "file": "breakouts.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 51354
+    },
+    {
+      "name": "feel",
+      "source": "exec-fa0d14ec-c8d8-4b83-9f8a-f046ad374b22.png",
+      "file": "feel.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 33396
+    },
+    {
+      "name": "pores",
+      "source": "exec-bf2e7a6e-3835-44c1-b060-e26edef33870.png",
+      "file": "pores.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 26778
+    },
+    {
+      "name": "tone",
+      "source": "exec-98aa5dc6-ec57-432a-a248-fc6a2f486b8c.png",
+      "file": "tone.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 39336
+    },
+    {
+      "name": "sun",
+      "source": "exec-a4581f4e-59b0-4325-99cb-ed0ac65acda5.png",
+      "file": "sun.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 57434
+    },
+    {
+      "name": "product",
+      "source": "exec-957306da-8f0b-4a40-86b2-533ee7aaf7a4.png",
+      "file": "product.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 51768
+    },
+    {
+      "name": "sensitive",
+      "source": "exec-e5b4c24a-039c-4804-b38e-8afa0d25f074.png",
+      "file": "sensitive.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 40052
+    },
+    {
+      "name": "goal",
+      "source": "exec-85309645-4c81-46ff-b3e2-776428bb83b0.png",
+      "file": "goal.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 50084
+    },
+    {
+      "name": "podium",
+      "source": "exec-8e359159-e1d7-4486-9dc4-9e74191ca242.png",
+      "file": "podium.webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 148416
+    }
+  ]
+}
