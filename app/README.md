@@ -1,5 +1,14 @@
 # Current Revision: Original Journey + Skin Stories
 
+Quiz illustrations are now answer-specific. `quiz-art.js` explicitly maps each
+of the 30 questions and 120 answer positions to semantic flat SVG artwork.
+Calendars illustrate frequency, highlighted faces illustrate location/feel,
+clocks and outdoor scenes illustrate sun exposure, and distinct containers
+illustrate skincare products. Question headers also match the question topic.
+The original Home art, quiz labels/order, choice indexes and saved answers are
+unchanged. Run `node --test tests/quiz-art.test.mjs` for complete map coverage,
+distinctness within each question, and rendering/semantic regression checks.
+
 The December 1 companion redesign was rolled back at the user's request.
 The interface, typography, navigation, original pages, photo flow, illustrated
 course grid, side panels and clearly labeled preview league match commit

@@ -1,5 +1,14 @@
 # Reference Refinement Assets
 
+## Answer-Specific Quiz Illustrations
+
+`quiz-art.js` contains original code-native flat SVG, extending the existing
+palette and illustration system. It covers the actual meaning of each answer:
+frequency calendars, localized skin observations, outdoor time/duration,
+product containers, notes/photos, and habit goals. Illustrations are decorative
+explanations of self-reported choices, not diagnoses or real analysis results.
+No generated bitmap images, third-party characters or emoji were added.
+
 ## Current: Flat SVG Characters And Tasks
 
 The active artwork is code-native SVG in `flat-art.js` and `flat-bottle.svg`.
