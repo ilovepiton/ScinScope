@@ -23,7 +23,7 @@ test('twelve preview avatars have distinct flat silhouettes and palettes',()=>{
  const faces=Array.from({length:12},(_,i)=>avatarArt(i));
  assert.equal(new Set(faces).size,12);
  for(const face of faces){assert.match(face,/class="[^"]*flat-avatar/);assert.doesNotMatch(face,/Gradient|<image|<img|<filter/);}
- assert.doesNotMatch(art('podium'),/Gradient|<image|<img|<filter/);
+ for(const type of ['journal','friends','camera','progress'])assert.doesNotMatch(art(type),/Gradient|<image|<img|<filter/);
 });
 test('the welcome uses a flat vector bottle, not the prior rendered image',async()=>{
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');

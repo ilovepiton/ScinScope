@@ -44,13 +44,10 @@ function portrait(key=0){
  return `<path d="M18 124V109Q21 93 44 91L60 102 77 91Q102 94 105 110V124Z" fill="${p.shirt}"/>${head(key)}`;
 }
 
-function person(key=0,pose='cheer'){
- const p=cast[key%cast.length];
- const arms=pose==='cheer'?`<path d="M34 105 15 82 11 61M86 105l21-28 2-20" fill="none" stroke="${p.shirt}" stroke-width="15" stroke-linecap="round"/><path d="M9 64 3 52Q1 44 8 46L11 49V38Q15 33 18 39L19 49 25 44Q31 43 30 50L21 64Z" fill="${p.skin}"/><path d="m106 59-5-14q0-8 6-5l3 5 1-12q4-5 7 0l-1 14 6-5q7 0 3 7l-11 13Z" fill="${p.skin}"/>`:`<path d="M32 105 17 124 28 139M87 105l14 16-7 19" fill="none" stroke="${p.shirt}" stroke-width="15" stroke-linecap="round"/><rect x="20" y="132" width="16" height="18" rx="7" fill="${p.skin}"/><rect x="85" y="132" width="16" height="18" rx="7" fill="${p.skin}"/>`;
- return `<path d="M38 142 35 189H53L61 151 70 189H88L82 142Z" fill="${p.pants}"/><path d="M33 195H52V207H23Q19 199 33 195ZM71 195H90L99 203Q100 209 91 209H71Z" fill="${p.shirt}"/>${arms}<path d="M32 103Q35 92 48 91L60 98 72 91Q87 94 89 104L85 153H34Z" fill="${p.shirt}"/><path d="M48 93 60 104 72 93" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>${head(key)}`;
-}
-
 function drawing(type){
+ if(type==='journal'||type==='progress')return '<path d="M25 14h66q10 0 10 10v82H33q-13 0-13-13V28q0-14 5-14Z" fill="#dbe9ff"/><path d="M35 14h56v80H35q-7 0-7 7V22q0-8 7-8Z" fill="#779ff0"/><path d="M42 35h34M42 47h25M42 60h34" stroke="white" stroke-width="5" stroke-linecap="round"/><path d="M35 95h66v10H35q-7 0-7-5t7-5Z" fill="#edf3ff"/><path d="m64 77 9 9 19-22" fill="none" stroke="#2478ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
+ if(type==='friends')return '<rect x="14" y="24" width="56" height="76" rx="13" fill="#dbe9ff" transform="rotate(-10 42 62)"/><circle cx="43" cy="48" r="13" fill="#94b7fc"/><path d="M23 84q0-23 20-23t20 23" fill="#6898f1"/><rect x="57" y="28" width="51" height="76" rx="13" fill="#e7e1fb" transform="rotate(8 82 66)"/><circle cx="82" cy="53" r="12" fill="#b5a1e7"/><path d="M64 87q0-21 18-21t18 21" fill="#967bce"/><path d="m42 105 13-13 13 13" fill="none" stroke="#2478ff" stroke-width="6" stroke-linecap="round"/>';
+
  if(type==='skin'||type==='profile')return portrait(0);
  if(/^avatar(?:[0-9]|1[01])$/.test(type))return portrait(Number(type.slice(6)));
  if(type==='concern')return '<path d="M22 25Q26 13 40 19L55 14 71 21 88 20Q104 25 99 43L106 60 97 77 96 94 75 102 57 97 37 102 18 88 22 69 14 51Z" fill="#ffc5ad"/><path d="M34 36h13v13H34Zm29-8h13v14H63ZM32 67h13v12H32Z" fill="#f67e80"/><circle cx="78" cy="76" r="22" fill="#3179e8"/><circle cx="78" cy="76" r="14" fill="#eaf6ff"/><path d="m94 92 15 15" stroke="#3179e8" stroke-width="11" stroke-linecap="round"/><path d="M72 72h12v9H72Z" fill="#f67e80"/>';
@@ -73,7 +70,6 @@ function drawing(type){
 
 export function art(type,cls=''){
  type=aliases[type]||type;
- if(type==='podium')return podium(cls);
  return svg(drawing(type),cls);
 }
 
@@ -89,8 +85,4 @@ export function courseFigure(type,{unlocked=false}={}){
  const crown=`<g transform="translate(89 88)"><path d="m1 9 8 6 8-11 8 11 8-6-4 27H5Z" fill="#ffca29" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/><text x="17" y="28" text-anchor="middle" fill="white" font-family="Roboto,Arial,sans-serif" font-size="18" font-weight="700" class="course-level-desktop">${level}</text><text x="17" y="28" text-anchor="middle" fill="white" font-family="Roboto,Arial,sans-serif" font-size="18" font-weight="700" class="course-level-mobile">${mobileLevel}</text></g>`;
  const lock='<g transform="translate(92 91)"><rect x="0" y="9" width="26" height="26" rx="5" fill="#7b91ac" stroke="white" stroke-width="3"/><path d="M6 10V6a7 7 0 0 1 14 0v4" fill="none" stroke="#7b91ac" stroke-width="5"/><circle cx="13" cy="21" r="3" fill="white"/><path d="M13 23v5" stroke="white" stroke-width="3"/></g>';
  return svg(`<circle cx="58" cy="58" r="51" fill="white" stroke="${track}" stroke-width="6"/><circle cx="58" cy="58" r="51" fill="none" stroke="${color}" stroke-width="6" stroke-dasharray="${locked?'0 321':'248 73'}" stroke-linecap="round" transform="rotate(-93 58 58)"/><svg x="12" y="12" width="92" height="92" viewBox="0 0 120 120">${drawing(type)}</svg>${locked?lock:crown}`,'reference-course','0 0 128 128');
-}
-
-function podium(cls){
- return svg('<rect x="24" y="167" width="101" height="46" rx="7" fill="#bddceb"/><rect x="123" y="138" width="99" height="75" rx="7" fill="#ffcf37"/><rect x="220" y="167" width="98" height="46" rx="7" fill="#ff997c"/>'+`<g transform="translate(28 36) scale(.62)">${person(1,'relaxed')}</g><g transform="translate(128 8) scale(.62)">${person(0)}</g><g transform="translate(226 36) scale(.62)">${person(2,'relaxed')}</g>`+'<g fill="white" font-family="Roboto,Arial,sans-serif" font-weight="700" text-anchor="middle"><text x="73" y="199" font-size="25">2</text><text x="172" y="190" font-size="36">1</text><text x="270" y="199" font-size="25">3</text></g>',cls,'0 0 340 220');
 }

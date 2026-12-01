@@ -1,179 +1,155 @@
-# SkinScope Journey Redesign
+# SkinScope 2.0: Daily Companion
 
-This is the new default application at `/ScinScope/index.html`, implemented in
-plain HTML, CSS and ES modules. The previous Home is preserved at
-`pages/legacy-home.html`; existing account, scan and plan handlers are retained.
-No authentication checks have been disabled on the server. Entering the journey
-immediately opens a persistent device profile, not a fabricated server session.
+The default app is `index.html`, plain HTML/CSS/ES modules, published with the
+existing GitHub Pages workflow. The Node/SQLite service remains our own backend;
+no Supabase dependency or fabricated authenticated session has been added.
 
-## Interface
+## Product And Layout
 
-- Five routes: Home, Photo, Progress, Leaderboard and Profile.
-- Fixed five-item mobile navigation with an explicit Leaderboard tab, safe-area
-  spacing, five-route desktop sidebar and
-  contextual right column. All navigation entries have real destinations.
-- Three header metrics only: real check-in streak, device rank (or opt-in cloud
-  rank when connected), and locally saved photo count. No fabricated users,
-  health scores or completions.
-- Device profiles have a stable local ID, editable name/avatar/bio and their
-  own leaderboard row using actual check-in points. The preview league is
-  populated with twelve clearly labeled fictional opponents, never live users.
-  There is no mandatory login prompt in Profile, Friends or Leaderboard.
-  Optional cloud-account connection remains under Settings. Server sessions,
-  verified email, remote friends and API access are never simulated.
-- Ten illustrated, three-question self-reported check-ins. Choices, completion
-  dates and progress are saved. Answers can be reviewed and check-ins retaken.
-- Camera/file selection, drag-and-drop, type selection, preview, replace,
-  remove, private journal save, notes, download, comparison and deletion.
-- Progress Overview / Tests / Photos tabs and profile subviews for edit,
-  statistics, photos, friends, groups and settings.
-- Keyboard focus states, labels, skip link, reduced motion, press feedback,
-  bottle welcome animation, white transition, Skip and Replay welcome. Only
-  the pump head moves; opaque cream follows the press. Recorded pump audio is
-  gesture-triggered, optional, and never plays on page load or Skip.
+Five routes remain: Home, Photo, Progress, Leaderboard and Profile. Desktop uses
+a 224px navigation rail. Only the actual Home route on screens at least 1280px
+wide displays contextual content. Tests, photos, social, settings and all other
+subpages are centered, without a repeated right sidebar.
 
-## Storage And Privacy
+- Home: local-time greeting, daily photo action/completion, seven private Skin
+  Stories, and the ten original guided tests. The last two tests retain their
+  existing unlocking rules.
+- Photo: My Skin / Skincare Product, Camera or Gallery, observations, honest
+  result/review and explicit Save. No camera permission on entry or reminder.
+- Progress: Overview / Tests / Photos. Photos have Calendar / Timeline / Gallery,
+  All / Skin / Products filters, month navigation, owner-only detail, download
+  and confirmed deletion. Comparison always requires two distinct skin photos.
+- Leaderboard: real opt-in server data only, Week / Month / All Time filters,
+  compact rows with top-three accents. No fictional users or podium blocks.
+  A device profile has no invented public rank.
+- Profile: compact identity, Streak / Rank / Photos, edit, statistics, photos,
+  Friends & Groups, Achievements, Settings.
+- Settings: account connection, reminder time/toggles, privacy, export, photo
+  management, confirmed account/device-data deletion, theme and reduced motion.
 
-`store.js` keeps device and authenticated journals under different owner keys.
-`device-profile.js` preserves the historical `guest` owner/storage key, adds a
-stable `profile.localId`, and renames the default Guest to Skin Explorer without
-resetting existing names, avatars, tests, activity, photos or intro state.
-Photo blobs are resized locally and stored in IndexedDB, indexed by owner.
-Photos are not sent to the social API and are never included in shared profiles.
-Browser storage is not an encrypted vault; someone with access to the same
-browser profile can inspect it. Export is available in Profile / Settings.
-There is no automatic transfer of guest photos into a signed-in account.
+The active design layer is `companion.css`, after the retained earlier CSS.
+Nunito Sans is self-hosted with its OFL license. Flat vector art is in
+`flat-art.js`; real journal photos and chosen avatars are never restyled.
+Historical raster/reference assets remain inactive, not rendered UI.
 
-The own Node/SQLite backend adds `journey_journals`, `journey_friends`,
-`journey_groups` and `journey_members`. It requires a verified existing session.
-Private journal routes always derive the owner from the session, not a supplied
-user ID. Strangers see name, avatar and bio only. Accepted friends see stats or
-test names/dates only when the owner explicitly opts in. Answers never appear
-in friend/public responses. Group membership does not imply friendship.
-Removing a friend revokes friend-only access. Only members can read a group
-and its invite code. Leaderboard inclusion is opt-in, based on valid completed
-check-ins (10 points each), not appearance. Completion times are server-assigned.
+## Daily Check-ins
+
+`daily.js` uses local calendar dates, not UTC date slices or 24-hour arithmetic.
+New saved photos record their local day. Older actual skin photos are recognized
+without rewriting their images. Product photos and educational tests do not
+count toward the daily photo streak. Multiple skin photos count once per day.
+
+A successful IndexedDB transaction is required before the controller records a
+new daily check-in. Home, stories, calendar, count and streak update together.
+Records retain a completed day even if its image is subsequently deleted. When a
+synced record has no image on the current device, the UI shows completion without
+inventing a thumbnail. Photos are not cross-device uploads.
+
+`daily-controller.js` manages a once-per-local-day invitation. On first app entry,
+it waits until the intro/other dialogs close and never interrupts a live camera
+or test. Take Photo opens the photo flow; only Camera requests permission.
+Not Now dismisses the day. Remind in 5 Minutes persists a deadline. Returning
+after closing the tab checks an overdue reminder. A running app checks the
+preferred reminder time on subsequent days. Completion cancels a pending reminder.
+
+Browser notifications are opt-in and permission is requested only after an
+explicit settings action. They are supported only while a tab is alive and the
+browser permits them. There is no push server/service-worker delivery, so no
+promise of closed-tab background alerts. In-app reminders still work.
+
+Stats show actual current/longest photo streak, tests, daily check-ins, photos
+and participation points (10 per test, 5 per daily skin check-in). No hydration,
+skin-age, health, compatibility or improvement score is fabricated.
+
+## Storage, Sync And Privacy
+
+Existing keys are preserved:
+- localStorage `skinscope.journey.<owner>`, historical device owner `guest`;
+- IndexedDB `skinscope-private-journal`, owner-indexed `photos` store;
+- verified server sessions remain separate from the persistent device profile.
+
+`journal-state.js` merges remote metadata without discarding unsynced local
+answers/check-ins, intro state, avatar or device appearance preferences.
+There is no automatic transfer of guest photos into a cloud account.
+The same browser profile is not an encrypted vault. Export your journal before
+clearing browser storage or changing devices. Export includes actual photos.
+
+The authenticated backend derives every journal owner from the verified session.
+The additive migration adds `checkins` and `preferences` columns without dropping
+any existing table or data. Check-in sync contains day/date/photo identifier
+metadata, NEVER the image. Metadata is client-reported; it is not proof of a
+server-verified photo capture or a medical result.
+
+Server privacy rules:
+- Strangers can search minimal names/avatars. Bio is friend-only by default;
+  public bio requires an explicit visibility choice.
+- Accepted friends see stats/activity only after explicit opt-in.
+- Friends list sharing is off by default and restricted to accepted friends.
+  Returned identities do not expose emails, private bios, photos or answers.
+- Photos, detailed answers, preferences and groups never appear in public or
+  friend profile responses.
+- Group invite codes are readable by members only. Membership does not confer
+  friendship or access to private profile data.
+- Friend removal revokes access immediately.
+- Nearby/precise-location discovery is not offered.
 
 Routes under `/api/journey`:
+`GET/PUT /journal`, `GET /social`, `GET /leaderboard?period=week|month|all`,
+`GET /search?q=...`, `GET /people/:id`, `POST/DELETE /friends`,
+`POST /friends/respond`, `POST /groups`, `GET /groups/:id`,
+`POST /groups/join`, `POST /groups/leave`.
 
-| Path | Methods | Purpose |
-| --- | --- | --- |
-| `/journal` | GET, PUT | Own profile, answers, check-in activity |
-| `/social` | GET | Friends, incoming requests, groups, rank |
-| `/leaderboard?period=week,month,all` | GET | Opt-in participation ranking |
-| `/search?q=...` | GET | Public names/avatars, no emails |
-| `/people/:id` | GET | Privacy-filtered public/friend profile |
-| `/friends` | POST, DELETE | Request friendship / remove |
-| `/friends/respond` | POST | Recipient-only accept/reject |
-| `/groups` | POST | Create group and invite code |
-| `/groups/:id` | GET | Members-only group detail |
-| `/groups/join` | POST | Join with a code |
-| `/groups/leave` | POST | Leave a group |
+`DELETE /api/account` requires a verified session, current password and literal
+DELETE confirmation. Its database transaction removes only that account's data
+and transfers ownership of a shared group to a remaining member. The UI also
+removes this account's local photos only after server deletion succeeds. Local
+device deletion likewise requires typed confirmation. No real account or photo
+was deleted during implementation/testing. Administrative backups and exported
+copies are not managed by the app's account-deletion endpoint.
 
-## Deliberate Limits
+## Honest Integration Limits
 
-- AI skin/product analysis is **not connected**. Photos can be saved, but no
-  scores, skin ages or health conclusions are invented. Skin Score is an honest
-  empty state until actual analyses exist.
-- Nearby discovery is explicitly unavailable and never asks for location.
-- Existing registration requires a reachable own backend and configured SMTP
-  for actual emails. This redesign does not claim to fix missing public hosting
-  or SMTP. GitHub Pages cannot execute the Node/SQLite server.
-- The device profile works without the backend. Friends/groups, public
-  ranking and signed-in journal sync need the updated server. Existing payments
-  remain demonstrational; no real checkout is added.
-- Photos are device-local, not cross-device cloud uploads. Device profiles
-  never publish a profile or participate in public rankings. `leaderboard-preview.js`
-  combines the actual owner with twelve deterministic demo fixtures for Week,
-  Month and All Time. Demo player dialogs explicitly identify fictional players;
-  they do not call server profile or friend endpoints. Signed-in public rankings
-  still use server data only, without adding demo opponents.
+The public GitHub Pages frontend works with a private device profile.
+**A public reachable HTTPS Node service and configured SMTP are still required**
+for real email/account operations, remote friends/groups/rankings and metadata
+sync. The default local API address is NOT a public deployment. GitHub Pages
+cannot run Node/SQLite. These backend changes are implemented and covered by
+isolated tests; they are not a claim that a public backend has been provisioned.
+A network outage no longer erases a stored authentication token.
 
-## Checks
+AI skin/product analysis is not connected. Result screens say so and preserve
+the actual photo/manual note, rather than inventing skin scores or diagnoses.
+Payments remain the earlier demonstration, not a new working checkout.
+No location, health rating or automatic public sharing is added.
 
-Run `node --test tests/journey-server.test.mjs` for isolated in-memory privacy,
-ownership, request direction, ranking and group access tests. These tests never
-touch the real database or email outbox. Run `node --test tests/welcome.test.mjs`
-for intro timing, mute, reduced-motion and audio-failure checks.
-Use a static server from the parent
-directory so existing absolute `/ScinScope/` legacy links continue working.
+The original legacy account/scan/product/plan pages and integration handlers
+remain available; they are not the new daily companion UI.
 
-## Visual Assets
+## Camera And Welcome
 
-The November 11 pass uses the first supplied image for mobile, and ONLY the
-computer portion of the second supplied image for desktop. The screenshots
-are not rendered as a fake app: the text, inputs, buttons and navigation are
-real HTML controls. The latest November 30 correction replaces the rejected
-glossy generated illustrations with editable flat SVG in `flat-art.js`.
-Characters, all ten task icons, avatars, podium and welcome bottle use solid
-colors without gradients, raster textures, glossy lighting or drop shadows.
-The layout, subjects, palette and mobile crown levels are retained.
+The existing `camera.js` still owns getUserMedia acquisition, muted inline
+preview, capture, switching, errors, retries and picker fallback. Streams stop
+on cancellation, capture, route exit, hiding and late permission responses.
+Saved images are not cosmetically filtered; comparisons use actual dates.
 
-`interface.css` is now the active UI refinement stylesheet. Desktop has a
-190px sidebar, four course columns, a white metrics capsule and four right
-panels: Your Progress, Daily Goal, Leaderboard and Your Stats. On narrow tablets
-the side panels hide and the grid adapts. Mobile has the first image's two
-course columns. The follow-up adds a fifth bottom item for direct Leaderboard
-access, without replacing Progress. The header crown also opens Leaderboard;
-the desktop sidebar has the same five routes.
+The existing opt-in, gesture-triggered recorded pump sound, bottle introduction,
+Skip/Replay and mute remain. Intro state is preserved, not reset by this release.
+Reduced-motion users bypass the physical intro animation.
 
-`reference-art.js` exposes the existing local SVG icon family and flat SVG art.
-Twelve original avatar palettes, hair silhouettes and expressions share the
-same visual language. Real chosen profile photos are preserved. The podium is
-decorative, not actual ranking data. Photo option tiles also use flat task SVGs;
-the user's own journal photos are not restyled or replaced.
-No reference photos of actual people or complete screenshots are published.
+## Verification
 
-`scripts/extract-reference-assets.mjs` records deterministic crop coordinates
-and outputs `reference/manifest.json`. Rebuilding requires Sharp and the two
-original reference PNGs, passed as arguments; `SHARP_PATH` can select an existing
-Sharp installation. This records the prior crop iteration, retained but inactive.
-The rejected `art-20261130/` raster assets, generation prompts and helper are
-retained for history but are no longer imported by the app.
+Run:
+```sh
+node --test tests/*.test.mjs app/daily.test.mjs
+TZ=America/Los_Angeles node --test app/daily.test.mjs
+TZ=Pacific/Kiritimati node --test app/daily.test.mjs
+```
 
-`Roboto.ttf` is self-hosted with `ROBOTO-OFL.txt`. The app does not fetch fonts
-or UI images from external servers at runtime.
+Tests use in-memory SQLite or pure state/synthetic camera fixtures, never the
+real database/outbox. They cover daily dates/streaks/reminders, migration/merge,
+privacy/ownership/revocation, group access, account cleanup, authentication
+outages, rendering, course locks, camera and welcome lifecycle.
 
-`welcome.css` and `flat-bottle.svg` provide the flat white/cobalt bottle intro.
-The vector dispenser uses aligned head/body masks. A real tap
-depresses the head, releases an opaque cream/foam ribbon and triggers a white
-wipe. The primary button and bottle both enter; Skip also interrupts an active
-animation and cancels its timers. Mute persists; there is no autoplay audio.
-The upgraded intro is shown once with `welcomeVersion=4`, without clearing
-any journal/profile data. Reduced-motion users bypass the physical animation.
-
-Sensitivities and Goal unlock after the first eight check-ins; already completed
-tests are never relocked. Daily Goal counts real test activity on the user's
-local day. Empty health metrics stay empty, not copied from the mockup. See
-`tests/course-state.test.mjs` and `tests/reference-art.test.mjs` for focused tests.
-
-The original login remains reachable; device profiles never create a server session.
-`soap-pump.mp3` remains the CC0 recorded dispenser. Source details and generation
-provenance are in `ASSET_CREDITS.md`.
-
-## Live Camera
-
-Camera opens a native modal with a muted, inline `getUserMedia` video preview,
-capture, front/rear switching when multiple cameras are available, Cancel,
-retry and a device-picker fallback. No audio permission is requested. Browser
-and operating-system camera permission are required; the published HTTPS site
-supports this, while some embedded browsers do not expose permission prompts.
-Starting is never represented as a ready preview until playback succeeds.
-
-`camera.js` owns stream acquisition, cancellation generations, constraint
-fallback and JPEG capture. Late permission responses after Cancel are stopped.
-Streams stop on capture, Close/Escape/backdrop, navigation out of Photo, page
-hide and document hiding. The selfie preview is mirrored; the saved frame is
-not flipped or cosmetically filtered. Frames enter the existing private draft
-and journal flow, not a remote upload or invented analysis.
-
-Run `node --test tests/camera.test.mjs tests/reference-art.test.mjs` for camera
-lifecycle/capture errors and scalable artwork checks. `tests/camera-browser.html`
-is a manual browser smoke test using synthetic canvas video only, never the
-hardware camera. Serve the repository with a normal static server to use it.
-
-The November 30 focused suite is `node --test tests/device-profile.test.mjs
-tests/leaderboard-preview.test.mjs tests/reference-art.test.mjs tests/camera.test.mjs
-tests/course-state.test.mjs tests/welcome.test.mjs`. It covers identity stability,
-non-destructive migration, real owner points, deterministic demo separation,
-flat vector assets and the existing camera/intro contracts.
+Browser QA checks 360/390/430 mobile routes plus wide desktop, actual synthetic
+photo save/completion, no horizontal overflow/broken images, Home-only contextual
+sidebar, calendar/filter views, settings and camera cancellation/error controls.

@@ -11,9 +11,15 @@ language references. These are original characters, not copied Duolingo assets:
 - https://blog.duolingo.com/shape-language-duolingos-art-style/
 
 There are no generated bitmap images, gradients, photographic textures or
-glossy shading in the active illustration set. Twelve avatar variants belong
-to explicitly fictional preview opponents. Real uploaded profile/journal photos
-remain unchanged. Earlier generated artwork below is retained but inactive.
+glossy shading in the active illustration set. Original avatar variants remain
+available for profile artwork; fictional league opponents and podium blocks
+were removed in SkinScope 2.0. Real uploaded profile/journal photos remain
+unchanged. Earlier generated artwork below is retained but inactive.
+
+Nunito Sans is the active self-hosted font, from the official Google Fonts
+repository: https://github.com/google/fonts/tree/main/ofl/nunitosans
+Its SIL Open Font License is retained as `NunitoSans-OFL.txt`.
+The December 1 journal/friends illustrations are original code-native SVG.
 
 ## Earlier November 30 Generated Characters (Rejected, Inactive)
 

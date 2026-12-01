@@ -129,14 +129,19 @@
           }
         };
       } catch (error) {
-        setToken("");
-        return { session: null };
+        if (error.status === 401 || error.status === 403) setToken("");
+        return { session: null, unavailable: error.status !== 401 && error.status !== 403 };
       }
     },
 
     async getProfile() {
       const data = await request("/api/me");
       return data.profile;
+    },
+
+    async deleteAccount(password, confirmation) {
+      await request("/api/account", { method: "DELETE", body: { password, confirmation } });
+      setToken("");
     },
 
     async getSubscription() {

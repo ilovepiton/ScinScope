@@ -1,5 +1,6 @@
 import { DatabaseSync } from "node:sqlite";
 import { createJourneyRouter } from "./journey.js";
+import { deleteAccountData } from "./account-data.js";
 import { createHash, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -102,7 +103,7 @@ function jsonResponse(req, res, status, payload) {
     "Access-Control-Allow-Origin": getCorsOrigin(req),
     "Vary": "Origin",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
-    "Access-Control-Allow-Methods": "GET, POST, OPTIONS"
+    "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS"
   });
   res.end(body);
 }
@@ -458,6 +459,21 @@ async function handleLogout(req, res) {
   jsonResponse(req, res, 200, { ok: true });
 }
 
+async function handleDeleteAccount(req, res) {
+  const user = getAuthUser(req);
+  if (!user?.verified) return jsonResponse(req, res, 401, { ok: false, message: "Please sign in again." });
+  const body = await readJson(req);
+  if (body.confirmation !== "DELETE" || typeof body.password !== "string" || body.password.length > 1024 || !verifyPassword(body.password, user.password_salt, user.password_hash)) {
+    return jsonResponse(req, res, 400, { ok: false, message: "Enter your current password and type DELETE to confirm." });
+  }
+  deleteAccountData(db, user);
+  try {
+    const outbox = JSON.parse(readFileSync(OUTBOX_PATH, "utf8"));
+    writeFileSync(OUTBOX_PATH, JSON.stringify(outbox.filter(item => item.to !== user.email && item.email !== user.email), null, 2));
+  } catch {}
+  return jsonResponse(req, res, 200, { ok: true });
+}
+
 function handleOutbox(req, res) {
   if (!DEV_OUTBOX_ENABLED) {
     return jsonResponse(req, res, 404, { ok: false, message: "Dev outbox is disabled." });
@@ -493,6 +509,7 @@ const routes = {
   "POST /api/verify": handleVerify,
   "POST /api/resend-code": handleResend,
   "POST /api/logout": handleLogout,
+  "DELETE /api/account": handleDeleteAccount,
   "POST /api/profile/avatar": handleAvatar,
   "POST /api/trial": handleTrial,
   "GET /api/me": handleMe,
