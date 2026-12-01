@@ -25,6 +25,12 @@ test('twelve preview avatars have distinct flat silhouettes and palettes',()=>{
  for(const face of faces){assert.match(face,/class="[^"]*flat-avatar/);assert.doesNotMatch(face,/Gradient|<image|<img|<filter/);}
  assert.doesNotMatch(art('podium'),/Gradient|<image|<img|<filter/);
 });
+test('Main Concern uses round skin and spots, including the magnified spot',()=>{
+ const image=art('concern');
+ assert.match(image,/<circle cx="57" cy="57" r="44"/);
+ assert.equal((image.match(/<circle /g)||[]).length,8);
+ assert.doesNotMatch(image,/<rect|h13v13|h12v9/);
+});
 test('the welcome uses a flat vector bottle, not the prior rendered image',async()=>{
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
  const bottle=await readFile(new URL('../app/flat-bottle.svg',import.meta.url),'utf8');
