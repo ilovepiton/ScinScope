@@ -16,8 +16,8 @@ const cast=[
 ];
 
 // Original flat characters: silhouettes and expressions, not raster renders.
-function head(key=0){
- const p=cast[Math.abs(Number(key)||0)%cast.length];
+function head(key=0,options={}){
+ const original=cast[Math.abs(Number(key)||0)%cast.length],p={...original,mood:options.mood||original.mood};
  const backs={
   wave:'M23 64C9 51 13 33 26 27 25 12 42 7 54 12 73 0 96 17 91 35 105 46 99 68 91 79L75 91H35Z',
   curl:'M24 55C9 47 13 32 23 29 19 15 33 8 44 14 48 1 66 4 70 14 84 5 99 20 91 31 103 38 99 52 90 60Z',
@@ -32,11 +32,12 @@ function head(key=0){
   bob:'M22 47V30C29 8 81 9 93 31L95 49H82L78 28C69 43 53 39 44 28L40 48Z',
   bun:'M25 48V31C28 10 88 10 93 34L86 48 78 28C66 36 48 35 36 29L33 49Z'
  };
- const mouth=p.mood==='happy'?'<path d="M44 71Q60 78 78 68C75 91 51 94 44 71Z" fill="#633c45"/><path d="M46 72Q60 77 76 70L72 78H50Z" fill="white"/><path d="M56 86Q63 79 70 85Q63 91 56 86" fill="#ef818c"/>':p.mood==='wink'?'<path d="M46 75Q60 86 76 73" fill="none" stroke="#75494a" stroke-width="5" stroke-linecap="round"/>':'<path d="M49 77Q61 84 72 76" fill="none" stroke="#75494a" stroke-width="4" stroke-linecap="round"/>';
+ const customMouth={tight:'<rect x="46" y="73" width="29" height="12" rx="6" fill="#75494a"/><rect x="49" y="75" width="23" height="5" rx="2" fill="white"/>',curious:'<path d="M50 76q12 11 25-2" fill="none" stroke="#75494a" stroke-width="4" stroke-linecap="round"/>',thoughtful:'<path d="M52 77q7-5 15 0" fill="none" stroke="#75494a" stroke-width="4" stroke-linecap="round"/>'};
+ const mouth=customMouth[p.mood]||(p.mood==='happy'?'<path d="M44 71Q60 78 78 68C75 91 51 94 44 71Z" fill="#633c45"/><path d="M46 72Q60 77 76 70L72 78H50Z" fill="white"/><path d="M56 86Q63 79 70 85Q63 91 56 86" fill="#ef818c"/>':p.mood==='wink'?'<path d="M46 75Q60 86 76 73" fill="none" stroke="#75494a" stroke-width="5" stroke-linecap="round"/>':'<path d="M49 77Q61 84 72 76" fill="none" stroke="#75494a" stroke-width="4" stroke-linecap="round"/>');
  const rightEye=p.mood==='wink'?'<path d="M65 54Q72 48 79 54" fill="none" stroke="#393d50" stroke-width="5" stroke-linecap="round"/>':'<rect x="64" y="43" width="16" height="23" rx="7" fill="white"/><rect x="65" y="49" width="7" height="12" rx="3.5" fill="#343d4b"/>';
  const beard=p.beard?`<path d="M31 66Q39 71 45 67L56 72 67 67 86 66 84 81Q79 98 61 98 40 97 34 83Z" fill="${p.hair}"/>`:'';
  const glasses=p.glasses?'<g fill="none" stroke="#314d6c" stroke-width="3.5"><rect x="34" y="42" width="24" height="25" rx="7"/><rect x="62" y="42" width="24" height="25" rx="7"/><path d="M58 52h4"/></g>':'';
- return `<path d="${backs[p.cut]}" fill="${p.hair}"/>${p.cut==='bun'?`<path d="M48 15C32 9 43-8 58-4 77-7 84 8 68 17Z" fill="${p.hair}"/>`:''}<rect x="47" y="77" width="24" height="29" rx="8" fill="${p.skin}"/><path d="M22 52C13 49 13 70 25 72L32 63Z" fill="${p.skin}"/><path d="M87 51C100 46 102 69 88 71L82 62Z" fill="${p.skin}"/><path d="M29 31Q30 17 48 17H72Q91 20 90 42L87 70Q83 91 61 93 34 91 30 72Z" fill="${p.skin}"/>${beard}<rect x="39" y="43" width="17" height="23" rx="7" fill="white"/><rect x="41" y="49" width="7" height="12" rx="3.5" fill="#343d4b"/>${rightEye}<path d="M38 37Q46 32 54 36M65 35Q73 31 80 36" fill="none" stroke="${p.hair}" stroke-width="5" stroke-linecap="round"/><path d="M56 51H64V64Q65 69 59 69H54Z" fill="${p.nose}"/>${mouth}${glasses}<path d="${fronts[p.cut]}" fill="${p.hair}"/>`;
+ return `<path d="${backs[p.cut]}" fill="${p.hair}"/>${p.cut==='bun'?`<path d="M48 15C32 9 43-8 58-4 77-7 84 8 68 17Z" fill="${p.hair}"/>`:''}<rect x="47" y="77" width="24" height="29" rx="8" fill="${p.skin}"/><path d="M22 52C13 49 13 70 25 72L32 63Z" fill="${p.skin}"/><path d="M87 51C100 46 102 69 88 71L82 62Z" fill="${p.skin}"/><path d="M29 31Q30 17 48 17H72Q91 20 90 42L87 70Q83 91 61 93 34 91 30 72Z" fill="${p.skin}"/>${beard}${options.overlay||''}<rect x="39" y="43" width="17" height="23" rx="7" fill="white"/><rect x="41" y="49" width="7" height="12" rx="3.5" fill="#343d4b"/>${rightEye}<path d="M38 37Q46 32 54 36M65 35Q73 31 80 36" fill="none" stroke="${p.hair}" stroke-width="5" stroke-linecap="round"/><path d="M56 51H64V64Q65 69 59 69H54Z" fill="${p.nose}"/>${mouth}${glasses}<path d="${options.openForehead?'M24 48C20 29 30 17 48 20C58 9 83 16 92 33L88 49 81 40 77 25Q62 35 48 27L35 35 32 49Z':fronts[p.cut]}" fill="${p.hair}"/>`;
 }
 
 function portrait(key=0){
@@ -94,3 +95,14 @@ export function courseFigure(type,{unlocked=false}={}){
 function podium(cls){
  return svg('<rect x="24" y="167" width="101" height="46" rx="7" fill="#bddceb"/><rect x="123" y="138" width="99" height="75" rx="7" fill="#ffcf37"/><rect x="220" y="167" width="98" height="46" rx="7" fill="#ff997c"/>'+`<g transform="translate(28 36) scale(.62)">${person(1,'relaxed')}</g><g transform="translate(128 8) scale(.62)">${person(0)}</g><g transform="translate(226 36) scale(.62)">${person(2,'relaxed')}</g>`+'<g fill="white" font-family="Roboto,Arial,sans-serif" font-weight="700" text-anchor="middle"><text x="73" y="199" font-size="25">2</text><text x="172" y="190" font-size="36">1</text><text x="270" y="199" font-size="25">3</text></g>',cls,'0 0 340 220');
 }
+
+export function characterDrawing({key=0,mood='happy',pose='rest',overlay='',openForehead=false}={}){
+ const p=cast[Math.abs(Number(key)||0)%cast.length],arms={
+  wave:`<path d="M27 109 11 94 12 77" fill="none" stroke="${p.shirt}" stroke-width="13" stroke-linecap="round"/><path d="M6 80V65q3-5 6 0v8l3-14q5-4 7 2l-3 15 7-5q6 0 3 6L17 91Z" fill="${p.skin}"/>`,
+  stretch:`<path d="M23 110 17 95 26 81m73 29 5-15-9-14" fill="none" stroke="${p.shirt}" stroke-width="13" stroke-linecap="round"/><path d="M21 88q-5-7 0-13l9-10q6-2 6 4l-3 7 6-2q7 2 2 8l-11 10Zm79 0q5-7 0-13L91 65q-6-2-6 4l3 7-6-2q-7 2-2 8l11 10Z" fill="${p.skin}"/>`,
+  think:`<path d="M93 112q19-16-2-28" fill="none" stroke="${p.shirt}" stroke-width="13" stroke-linecap="round"/><path d="m91 87-9-8-7-1q-5-4 0-7l10 3 8-2q7 7-2 15Z" fill="${p.skin}"/>`,
+  point:`<path d="M96 112q15-9 5-28" fill="none" stroke="${p.shirt}" stroke-width="13" stroke-linecap="round"/><path d="M94 87V69q3-5 6 0v8l5-3q9 8-2 18Z" fill="${p.skin}"/>`
+ };
+ return `<g class="quiz-character" data-character-mood="${mood}" data-character-pose="${pose}"><path d="M18 124V109Q21 93 44 91L60 102 77 91Q102 94 105 110V124Z" fill="${p.shirt}"/>${head(key,{mood,overlay,openForehead})}${arms[pose]||''}</g>`;
+}
+export const flatDrawing=type=>drawing(type);

@@ -1,7 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {icon,art,courseFigure,avatarArt} from '../app/reference-art.js';
+
+test('quiz variants do not change the agreed Home artwork or profile avatars',()=>{
+ const hash=value=>createHash('sha256').update(value).digest('hex');
+ const keys=['skin','concern','breakouts','feel','pores','tone','sun','product','sensitive','goal'];
+ assert.equal(hash(keys.map(key=>art(key)+courseFigure(key)).join('')),'e7694b7a03246fe142a542e155f69dce2007550fcc6011d569ec79959a20d5c0');
+ assert.equal(hash(Array.from({length:12},(_,i)=>avatarArt(i)).join('')),'c062553b76d5fe864ead209587d0681d5a1cd2811d33b2676fff4ea36c655778');
+});
 
 test('navigation and camera tools use vector paths instead of small bitmap masks',()=>{
  for(const name of ['home','photo','progress','leaderboard','profile','capture','edit','location','person','stats']){

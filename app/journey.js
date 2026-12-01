@@ -1,5 +1,5 @@
-import {icon,art,courseFigure,avatarArt} from './reference-art.js?v=round-concern-20261201';
-import {answerArt,questionArt} from './quiz-art.js?v=quiz-choices-20261201';
+import {icon,art,courseFigure,avatarArt} from './reference-art.js?v=quiz-style-20261201';
+import {answerArt,questionArt} from './quiz-art.js?v=quiz-style-20261201';
 import {createCamera,cameraErrorMessage} from './camera.js?v=sharp-camera-20261111';
 import {createWelcome} from './welcome.js?v=ref-20261111';
 import {coreCompleted,isCourseLocked,dailyGoalCount} from './course-state.js';

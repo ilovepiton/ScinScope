@@ -24,6 +24,14 @@ test('cleansing choices show comfortable, tight, combination and oily skin',()=>
  const states=['comfortable','tight','combination','oily'];
  states.forEach((state,i)=>assert.match(answerArt('skin',1,i),new RegExp(`data-skin-state="${state}"`)));
 });
+test('skin choices reuse the original Home character with different expressions and poses',()=>{
+ const images=Array.from({length:4},(_,i)=>answerArt('skin',1,i));
+ for(const image of images){assert.match(image,/class="quiz-character"/);assert.match(image,/#f27574/);assert.doesNotMatch(image,/M28 38q0-24 32-24/);}
+ assert.match(images[0],/data-character-pose="wave"/);
+ assert.match(images[1],/data-character-pose="stretch"/);
+ assert.match(images[2],/data-character-pose="point"/);
+ assert.match(images[3],/data-character-mood="wink"/);
+});
 test('breakout frequency illustrates days, not increasing severity',()=>{
  [1,3,6].forEach((days,i)=>assert.match(answerArt('breakouts',0,i),new RegExp(`data-marked-days="${days}"`)));
  assert.match(answerArt('breakouts',0,3),/data-quiz-art="unsure"/);

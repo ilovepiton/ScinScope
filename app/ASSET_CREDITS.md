@@ -9,6 +9,11 @@ product containers, notes/photos, and habit goals. Illustrations are decorative
 explanations of self-reported choices, not diagnoses or real analysis results.
 No generated bitmap images, third-party characters or emoji were added.
 
+The follow-up replaces the rejected schematic face diagrams with variants of
+the existing Home character. Hair, eyes, torso and palette are shared; quiz-only
+gestures and expressions are original SVG additions. Sun, gallery, products,
+leaf and trophy artwork is reused directly from the established Home family.
+
 ## Current: Flat SVG Characters And Tasks
 
 The active artwork is code-native SVG in `flat-art.js` and `flat-bottle.svg`.

@@ -9,6 +9,13 @@ The original Home art, quiz labels/order, choice indexes and saved answers are
 unchanged. Run `node --test tests/quiz-art.test.mjs` for complete map coverage,
 distinctness within each question, and rendering/semantic regression checks.
 
+Quiz faces reuse the actual Home character through `characterDrawing` in
+`flat-art.js`, including its hair, eyes and palette. Different expressions,
+gestures and relevant skin observations distinguish the answers. Objects reuse
+the Home illustration family and strong colors, not the rejected plain face
+diagrams. Home icons and profile avatars are protected by byte-for-byte artwork
+hash tests. This changes neither question wording nor saved answer indexes.
+
 The December 1 companion redesign was rolled back at the user's request.
 The interface, typography, navigation, original pages, photo flow, illustrated
 course grid, side panels and clearly labeled preview league match commit
